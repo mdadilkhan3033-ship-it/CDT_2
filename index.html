@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8B0P49P7BY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8B0P49P7BY');
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .logo {
+      font-size: 70px;
+      font-weight: bold;
+      color: #4285f4;
+      margin-bottom: 40px;
+      letter-spacing: -2px;
+    }
+
+    .logo span:nth-child(2) { color: #ea4335; }
+    .logo span:nth-child(3) { color: #fbbc05; }
+    .logo span:nth-child(4) { color: #4285f4; }
+    .logo span:nth-child(5) { color: #34a853; }
+    .logo span:nth-child(6) { color: #ea4335; }
+
+    .search-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .search-box {
+      display: flex;
+      width: 100%;
+      border: 1px solid #dcdcdc;
+      border-radius: 25px;
+      padding: 10px 15px;
+      align-items: center;
+      transition: box-shadow 0.3s;
+    }
+
+    .search-box:hover {
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      flex: 1;
+      font-size: 16px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      background-color: #f8f9fa;
+      border: 1px solid #f8f9fa;
+      border-radius: 4px;
+      color: #3c4043;
+      font-size: 14px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button:hover {
+      border: 1px solid #dadce0;
+      box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logo">
+    <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+  </div>
+
+  <div class="search-container">
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search Google or type a URL">
+    </div>
+
+    <div class="buttons">
+      <button id="search-btn">Google Search</button>
+      <button id="lucky-btn">I'm Feeling Lucky</button>
+    </div>
+  </div>
+
+  <footer>Made with ❤️ | Google Clone Landing Page</footer>
+
+  <script>
+    const searchBtn = document.getElementById("search-btn");
+    const luckyBtn = document.getElementById("lucky-btn");
+    const input = document.getElementById("search-input");
+
+    // Search Button redirects to Google search results
+    searchBtn.addEventListener("click", () => {
+      const query = input.value.trim();
+      if (query) {
+        window.location.href = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+      } else {
+        window.location.href = "https://www.google.com";
+      }
+    });
+
+    // I'm Feeling Lucky redirects to Google homepage
+    luckyBtn.addEventListener("click", () => {
+      window.location.href = "https://www.google.com/doodles";
+    });
+
+    // Press Enter to search
+    input.addEventListener("keypress", function(e) {
+      if (e.key === "Enter") {
+        searchBtn.click();
+      }
+    });
+  </script>
+
+</body>
+</html>
